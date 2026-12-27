@@ -2,11 +2,12 @@ const fs = require("fs");
 
 const inputName = fs.readdirSync("/input")[0];
 const input = fs.readFileSync("/input/" + inputName);
+const inputLength = input.length;
 const stack = new Uint8Array(40000);
 let depth = 0;
 let balanced = true;
 const results = [];
-for (let index = 0; index < input.length; index++) {
+for (let index = 0; index < inputLength; index++) {
   const byte = input[index];
   if (byte === 10) {
     results.push(balanced && depth === 0 ? "true" : "false");
